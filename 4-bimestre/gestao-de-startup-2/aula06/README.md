@@ -1,5 +1,13 @@
 # 📘 Aula 6: Comunicação Remota, Mentorias e Desenvolvimento Contínuo
 
+## Estuda+ | Pedido de ajuda
+
+Esta página HTML acompanha o visual do projeto Estuda+ e permite montar um pedido de ajuda completo, validá-lo, copiá-lo e registrar feedback no formato situação → comportamento → impacto.
+
+## Como abrir
+
+Abra `index.html` em um navegador. O rascunho do pedido e o feedback são mantidos pelo navegador com `localStorage`.
+
 ## 🎯 Objetivos da aula
 
 - Diferenciar comunicação **síncrona** de **assíncrona**.
@@ -263,4 +271,7 @@ Confira: tente enviar só `"gente, não tá funcionando aqui, me ajuda"`. O sist
 **3. Responda**
 
 - O colega precisou perguntar algo? Se sim, o que faltava no pedido?
+  - Não foi feita uma troca real ainda. Depois de enviar o pedido para um colega, registre aqui se ele precisou fazer alguma pergunta e qual informação faltava.
 - Qual foi o feedback recebido e **uma coisa** que você vai mudar no próximo pedido?
+  - Feedback ainda não recebido, pois a atividade com o colega não foi realizada.
+  - Na próxima tentativa, registre o feedback em situação → comportamento → impacto e escolha uma melhoria objetiva para o próximo pedido.

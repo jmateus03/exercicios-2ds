@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estuda+ | Pedido de ajuda</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202920;
+      --muted: #657066;
+      --paper: #19271f;
+      --surface: #fbf8ec;
+      --line: #d8d5c4;
+      --green: #176b45;
+      --yellow: #9b6b00;
+      --red: #ad3e32;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    }
+
+    button, input, textarea { font: inherit; }
+
+    .page {
+      width: min(100% - 32px, 1060px);
+      margin: 0 auto;
+      padding: 38px 0 56px;
+    }
+
+    .topline {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      color: #d8dfd4;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand { color: #e8bc3d; }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      box-shadow: 0 16px 42px rgb(0 0 0 / 24%);
+    }
+
+    .header {
+      padding: 32px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1, h2, h3 { margin: 0; }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+    }
+
+    h2 { font-size: 1.15rem; }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: 24px;
+      padding: 28px 32px 32px;
+    }
+
+    .form-section, .output-section {
+      min-width: 0;
+    }
+
+    .field { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    input, textarea {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid #adbba9;
+      border-radius: 5px;
+      background: white;
+      color: var(--ink);
+      padding: 9px 10px;
+    }
+
+    textarea { min-height: 92px; resize: vertical; }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid #d49d12;
+      outline-offset: 2px;
+    }
+
+    .submit-button {
+      width: 100%;
+      color: white;
+      background: var(--green);
+    }
+
+    .submit-button:hover { background: #105238; }
+
+    .clear-button {
+      margin-top: 8px;
+      width: 100%;
+      color: var(--red);
+      background: #f6e1d9;
+    }
+
+    .status {
+      min-height: 1.4em;
+      margin: 10px 0 0;
+      color: var(--red);
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .output-card, .feedback-card {
+      margin-bottom: 16px;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: white;
+    }
+
+    .output-card h2, .feedback-card h2 { margin-bottom: 10px; }
+
+    .message-preview {
+      min-height: 230px;
+      margin: 0;
+      padding: 14px;
+      border-left: 4px solid var(--green);
+      background: #edf3e9;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .copy-button {
+      width: 100%;
+      margin-top: 10px;
+      color: white;
+      background: var(--green);
+    }
+
+    .feedback-card p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .feedback-grid textarea {
+      min-height: 110px;
+    }
+
+    .saved-note {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 24px, 1060px); padding-top: 22px; }
+      .header { padding: 24px; }
+      .content { grid-template-columns: 1fr; padding: 22px 24px 24px; }
+      .feedback-grid { grid-template-columns: 1fr; }
+      .topline { gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topline">
+      <span class="brand">Estuda+</span>
+      <span>Gestão de startups · Aula 6</span>
+    </div>
+
+    <section class="panel" aria-labelledby="app-title">
+      <header class="header">
+        <h1 id="app-title">Faça um pedido que libera o trabalho</h1>
+        <p class="subtitle">
+          Escreva uma mensagem completa com objetivo, situação, localização, tentativas e necessidade.
+          Uma boa explicação permite ao colega ajudar sem fazer perguntas de volta.
+        </p>
+      </header>
+
+      <div class="content">
+        <form class="form-section" id="help-form" novalidate>
+          <div class="field">
+            <label for="goal">1. O que quero fazer</label>
+            <textarea id="goal" required placeholder="Ex.: Concluir a validação da rota POST /pedidos"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="happening">2. O que está acontecendo</label>
+            <textarea id="happening" required placeholder="Ex.: A rota retorna 500 em vez de 201"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="where">3. Onde aconteceu</label>
+            <textarea id="where" required placeholder="Ex.: routes/pedidos.js, linha 14"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="attempts">4. O que já tentei</label>
+            <textarea id="attempts" required minlength="20" placeholder="Descreva pelo menos duas tentativas e seus resultados"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="need">5. O que preciso de você</label>
+            <textarea id="need" required placeholder="Ex.: Confirmar se falta o express.json() antes de eu alterar o app.js"></textarea>
+          </div>
+
+          <button class="submit-button" type="submit">Formatar pedido</button>
+          <button class="clear-button" id="clear-button" type="button">Limpar formulário</button>
+          <p class="status" id="status-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="output-section">
+          <section class="output-card" aria-labelledby="preview-title">
+            <h2 id="preview-title">Mensagem pronta</h2>
+            <pre class="message-preview" id="message-preview">Preencha os cinco campos para montar o pedido.</pre>
+            <button class="copy-button" id="copy-button" type="button" disabled>Copiar mensagem</button>
+          </section>
+
+          <section class="feedback-card" aria-labelledby="feedback-title">
+            <h2 id="feedback-title">Feedback recebido</h2>
+            <p>Use a estrutura situação → comportamento → impacto.</p>
+            <div class="feedback-grid" style="margin-top:12px">
+              <textarea id="feedback-situation" placeholder="Situação"></textarea>
+              <textarea id="feedback-behavior" placeholder="Comportamento"></textarea>
+              <textarea id="feedback-impact" placeholder="Impacto"></textarea>
+            </div>
+            <button class="copy-button" id="save-feedback-button" type="button">Salvar feedback</button>
+            <p class="saved-note" id="feedback-status" role="status"></p>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector("#help-form");
+    const statusMessage = document.querySelector("#status-message");
+    const preview = document.querySelector("#message-preview");
+    const copyButton = document.querySelector("#copy-button");
+    const storageKey = "estuda-plus-help-request";
+    const feedbackKey = "estuda-plus-help-feedback";
+
+    const fields = {
+      goal: document.querySelector("#goal"),
+      happening: document.querySelector("#happening"),
+      where: document.querySelector("#where"),
+      attempts: document.querySelector("#attempts"),
+      need: document.querySelector("#need")
+    };
+
+    function readDraft() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey));
+        if (!saved) return;
+        Object.entries(fields).forEach(([key, field]) => {
+          field.value = saved[key] || "";
+        });
+      } catch {}
+    }
+
+    function formatMessage(values) {
+      return `Preciso de ajuda para: ${values.goal}
+
+O que está acontecendo:
+${values.happening}
+
+Onde:
+${values.where}
+
+O que já tentei:
+${values.attempts}
+
+Preciso de você para:
+${values.need}`;
+    }
+
+    function valuesFromFields() {
+      return Object.fromEntries(
+        Object.entries(fields).map(([key, field]) => [key, field.value.trim()])
+      );
+    }
+
+    function validate(values) {
+      const emptyField = Object.entries(values).find(([, value]) => !value);
+      if (emptyField) return "Preencha todos os cinco campos.";
+      if (values.attempts.length < 20) {
+        return "Em 'O que já tentei', descreva pelo menos 20 caracteres.";
+      }
+      return "";
+    }
+
+    function saveDraft(values) {
+      localStorage.setItem(storageKey, JSON.stringify(values));
+    }
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = valuesFromFields();
+      const error = validate(values);
+
+      if (error) {
+        statusMessage.textContent = error;
+        preview.textContent = "Complete os campos antes de compartilhar o pedido.";
+        copyButton.disabled = true;
+
+        const firstEmpty = Object.entries(values).find(([, value]) => !value)?.[0];
+        if (firstEmpty) fields[firstEmpty].focus();
+        else if (values.attempts.length < 20) fields.attempts.focus();
+        return;
+      }
+
+      statusMessage.textContent = "Pedido completo e pronto para compartilhar.";
+      preview.textContent = formatMessage(values);
+      copyButton.disabled = false;
+      saveDraft(values);
+    });
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(preview.textContent);
+        statusMessage.textContent = "Mensagem copiada.";
+      } catch {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(preview);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        statusMessage.textContent = "Seleção pronta. Use Ctrl+C para copiar.";
+      }
+    });
+
+    document.querySelector("#clear-button").addEventListener("click", () => {
+      form.reset();
+      localStorage.removeItem(storageKey);
+      preview.textContent = "Preencha os cinco campos para montar o pedido.";
+      copyButton.disabled = true;
+      statusMessage.textContent = "Formulário limpo.";
+      fields.goal.focus();
+    });
+
+    function readFeedback() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(feedbackKey));
+        if (!saved) return;
+        document.querySelector("#feedback-situation").value = saved.situation || "";
+        document.querySelector("#feedback-behavior").value = saved.behavior || "";
+        document.querySelector("#feedback-impact").value = saved.impact || "";
+      } catch {}
+    }
+
+    document.querySelector("#save-feedback-button").addEventListener("click", () => {
+      const feedback = {
+        situation: document.querySelector("#feedback-situation").value.trim(),
+        behavior: document.querySelector("#feedback-behavior").value.trim(),
+        impact: document.querySelector("#feedback-impact").value.trim()
+      };
+
+      if (!feedback.situation || !feedback.behavior || !feedback.impact) {
+        document.querySelector("#feedback-status").textContent =
+          "Preencha situação, comportamento e impacto.";
+        return;
+      }
+
+      localStorage.setItem(feedbackKey, JSON.stringify(feedback));
+      document.querySelector("#feedback-status").textContent =
+        "Feedback salvo no navegador.";
+    });
+
+    readDraft();
+    readFeedback();
+  </script>
+</body>
+</html>

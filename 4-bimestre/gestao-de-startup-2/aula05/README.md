@@ -1,5 +1,19 @@
 # 📘 Aula 5: Documentação Colaborativa e Gerenciamento de Prioridades
 
+## Estuda+ | Funil AARRR
+
+Este diretório contém uma página HTML com JavaScript puro para:
+
+- medir o funil AARRR e registrar respostas do NPS;
+- cadastrar itens do backlog com MoSCoW;
+- calcular o RICE simplificado e ordenar os itens;
+- visualizar os três itens prioritários e a matriz esforço × impacto;
+- registrar ADRs sem apagar decisões anteriores.
+
+## Como abrir
+
+Abra `index.html` em um navegador. Os dados do backlog, do funil, do NPS e os ADRs são mantidos pelo navegador com `localStorage`.
+
 ## 🎯 Objetivos da aula
 
 - Entender por que uma equipe precisa de **documentação** e o que vale documentar.
@@ -284,4 +298,8 @@ Confira: com os dois itens do exemplo da aula, o RICE precisa dar **300** e **3,
 **3. Responda**
 
 - Quais os 3 primeiros itens e o RICE de cada um?
+  1. **Simplificar o botão Experimentar** — RICE: **12**.
+  2. **Corrigir a maior queda do funil** — RICE: **9**.
+  3. **Criar lembrete para Quero usar de novo** — RICE: **2,67**.
 - A ordem do RICE mudou alguma coisa que você tinha planejado?
+  - Sim. A ordem calculada pelo RICE colocou a simplificação do botão Experimentar como primeira prioridade, embora corrigir a maior queda do funil parecesse inicialmente mais importante.
